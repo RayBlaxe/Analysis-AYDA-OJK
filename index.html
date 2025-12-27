@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Dampak Regulasi AYDA & Peluang Saham Mobil Bekas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F3F4F6; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .transition-all { transition: all 0.3s ease; }
+        
+        /* Chart Container Styling - Mandatory */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Scrollbar for inner content */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    </style>
+    <!-- Chosen Palette: Slate & Blue (Professional/Financial) with Red accents for Risk/NPL and Green for Opportunity -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Hook & Context (The "Gong" - Feb 2026 Deadline).
+         2. The Problem (Interactive Logic): Visualizing AYDA -> NPL accounting shift. User can toggle modes to see why Multifinance is stressed.
+         3. The Opportunity (Stock Watchlist): Dashboard cards for ASLC, ASSA, BIRD. Clicking updates a comparison chart.
+         4. External Validation (Social Proof): Aggregating the "Chat", "Nana", "RK", "JT" sources into a credibility section.
+         5. Conclusion: Synthesis of the trade idea.
+         Rationale: This structure moves from the "Why" (Regulation) to the "What" (Impact) to the "How to Profit" (Stocks), mimicking an investment thesis flow.
+    -->
+    <!-- Visualization & Content Choices:
+         1. NPL Impact Simulator (Bar Chart): Shows hypothetical NPL% skyrocketing under new rules vs old rules. Goal: Inform/Change. Justification: Clearly explains the panic selling motive.
+         2. Stock Comparison (Radar/Bar Chart): Compares attributes (Valuation, Ecosystem, Catalyst) of ASLC, ASSA, BIRD. Goal: Compare. Justification: Helps user pick a stock based on their preference (cheapness vs ecosystem).
+         3. Timeline (HTML/Flex): Visualizes the countdown to Feb 2026. Goal: Inform.
+         4. Flow Diagram (HTML/Grid): Shows the flow of assets from Multifinance -> Auction -> Cash. Goal: Organize.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-blue-900 text-xl font-bold">Invest<span class="text-blue-600">Sight</span></span>
+                    <div class="hidden md:flex ml-10 space-x-8">
+                        <button onclick="scrollToSection('context')" class="text-slate-500 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Konteks Regulasi</button>
+                        <button onclick="scrollToSection('impact')" class="text-slate-500 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Dampak NPL</button>
+                        <button onclick="scrollToSection('opportunity')" class="text-slate-500 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Peluang Saham</button>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">Deadline: Feb 2026</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Multifinance Panic & The Used Car Opportunity</h1>
+            <p class="text-lg text-slate-300 max-w-3xl">
+                Sebuah analisis mendalam berdasarkan perubahan regulasi OJK mengenai Aset Yang Diambil Alih (AYDA) dan dampaknya terhadap NPL Multifinance, serta potensi keuntungan bagi emiten lelang & mobil bekas.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Section 1: The Context (The Story) -->
+        <section id="context" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                <h2 class="text-xl font-bold text-slate-800 mb-4 border-b pb-2">Latar Belakang: "The Gong"</h2>
+                <p class="text-slate-600 mb-4 leading-relaxed">
+                    Industri multifinance sedang menghadapi tekanan ganda. Pertama, peningkatan debitur gagal bayar (galbay) pasca-pandemi meningkatkan jumlah unit tarikan. Kedua, dan yang paling krusial, adalah rencana penerapan <strong>POJK Baru</strong>.
+                </p>
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4">
+                    <p class="font-semibold text-blue-800">Masalah Utama:</p>
+                    <p class="text-sm text-blue-700 mt-1">
+                        Saat ini AYDA (Aset Yang Diambil Alih) bisa dicatat sebagai "Other Asset". Mulai Februari 2026 (atau regulasi baru), AYDA yang tidak terjual akan membebani <strong>Non-Performing Loan (NPL)</strong> perusahaan.
+                    </p>
+                </div>
+                <p class="text-slate-600 text-sm">
+                    <strong>Sumber Informasi:</strong> Diskusi internal industri, konfirmasi Influencer (Nana), dan pembahasan Podcast (RK & JT).
+                </p>
+            </div>
+
+            <!-- Timeline Visualization -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 h-full flex flex-col justify-center">
+                <h3 class="text-lg font-bold text-slate-800 mb-6 text-center">Timeline Regulasi & Tekanan Jual</h3>
+                <div class="relative py-4">
+                    <!-- Line -->
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-200 -translate-y-1/2 rounded"></div>
+                    
+                    <!-- Points -->
+                    <div class="relative flex justify-between items-center z-10">
+                        <div class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow hover:bg-blue-500 transition-colors"></div>
+                            <div class="mt-4 text-center">
+                                <span class="text-xs font-bold text-slate-500 block">Sekarang</span>
+                                <span class="text-xs text-slate-400">AYDA Menumpuk</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-6 h-6 bg-yellow-400 rounded-full border-4 border-white shadow animate-pulse"></div>
+                            <div class="mt-4 text-center">
+                                <span class="text-xs font-bold text-yellow-600 block">Fase Panik</span>
+                                <span class="text-xs text-slate-400">Cuci Gudang Aset</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-4 h-4 bg-red-500 rounded-full border-4 border-white shadow"></div>
+                            <div class="mt-4 text-center">
+                                <span class="text-xs font-bold text-red-600 block">Feb 2026</span>
+                                <span class="text-xs text-slate-400">Deadline POJK</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 text-center text-sm text-slate-500 bg-slate-50 p-3 rounded-lg">
+                    "Mereka dikasih waktu sama OJK buat jual-jual AYDA-nya sebelum Februari 2026."
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Analysis (The Impact) -->
+        <section id="impact" class="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-800">Simulasi Dampak Regulasi Terhadap NPL</h2>
+                <p class="text-slate-500 mt-2">
+                    Gunakan slider di bawah untuk melihat bagaimana tumpukan AYDA (aset tarikan) mempengaruhi rasio NPL Multifinance di bawah aturan lama vs aturan baru.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-0 lg:gap-8">
+                <!-- Controls -->
+                <div class="p-6 bg-slate-50 lg:border-r border-slate-200">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Volume AYDA (Miliar IDR)</label>
+                    <input type="range" id="aydaSlider" min="0" max="1000" value="500" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer mb-4">
+                    <div class="flex justify-between text-xs text-slate-500 mb-6">
+                        <span>Sedikit</span>
+                        <span id="aydaValue" class="font-bold text-blue-600 text-lg">500 M</span>
+                        <span>Banyak</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white rounded shadow-sm border border-slate-200">
+                            <h4 class="font-bold text-slate-700 text-sm">Aturan Lama</h4>
+                            <p class="text-xs text-slate-500 mt-1">AYDA dicatat sebagai "Aset Lain-Lain". Tidak mempengaruhi rasio NPL secara langsung sampai aset dihapusbukukan.</p>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded shadow-sm border border-red-100">
+                            <h4 class="font-bold text-red-700 text-sm">Aturan Baru (POJK)</h4>
+                            <p class="text-xs text-red-600 mt-1">AYDA yang tidak terjual dalam batas waktu tertentu <strong>wajib</strong> diperhitungkan sebagai komponen NPL.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization -->
+                <div class="col-span-2 p-6 flex flex-col items-center justify-center">
+                    <div class="chart-container">
+                        <canvas id="nplChart"></canvas>
+                    </div>
+                    <div id="chartExplanation" class="mt-4 text-center text-sm font-medium text-slate-600">
+                        <!-- Dynamic text updated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Opportunity (Stocks) -->
+        <section id="opportunity">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">Penerima Manfaat: Saham Mobil Bekas</h2>
+                <p class="text-slate-600 mt-2">
+                    Jika Multifinance harus "Cuci Gudang", suplai mobil bekas akan membanjir. Siapa yang untung? Mereka yang punya infrastruktur lelang dan penjualan massal.
+                </p>
+            </div>
+
+            <!-- Stock Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- ASLC -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 card-hover transition-all cursor-pointer group" onclick="updateStockDetail('ASLC')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">$ASLC</h3>
+                            <p class="text-xs text-slate-500">Autopedia Sukses Lestari</p>
+                        </div>
+                        <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">Murah?</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">"Masih murah dibanding yang lain." Fokus pada lelang (JBA) dan retail (Caroline).</p>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div class="bg-blue-500 h-full" style="width: 85%"></div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 text-right">Potensi Lelang Tinggi</p>
+                </div>
+
+                <!-- ASSA -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 card-hover transition-all cursor-pointer group" onclick="updateStockDetail('ASSA')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">$ASSA</h3>
+                            <p class="text-xs text-slate-500">Adi Sarana Armada</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">Ekosistem</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">Induk dari ASLC. Bisnis rental + logistik + lelang (JBA). Pemain besar di ekosistem.</p>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div class="bg-indigo-500 h-full" style="width: 90%"></div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 text-right">Skala Bisnis Luas</p>
+                </div>
+
+                <!-- BIRD -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 card-hover transition-all cursor-pointer group" onclick="updateStockDetail('BIRD')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">$BIRD</h3>
+                            <p class="text-xs text-slate-500">Blue Bird</p>
+                        </div>
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-1 rounded">JV Caready</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">JV dengan Mitsubishi (Caready). Punya armada sendiri yang rutin dijual (ex-taxi).</p>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div class="bg-yellow-500 h-full" style="width: 60%"></div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 text-right">Stabilitas Tinggi</p>
+                </div>
+            </div>
+
+            <!-- Detail & Comparison View -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 bg-white p-6 rounded-xl border border-slate-200">
+                <div class="lg:col-span-1">
+                    <h3 id="detailTitle" class="text-xl font-bold text-slate-800 mb-2">Pilih Saham</h3>
+                    <div id="detailContent" class="text-slate-600 text-sm space-y-4">
+                        <p>Klik kartu saham di atas untuk melihat detail analisis dan katalis penggerak harga terkait isu AYDA ini.</p>
+                        <div class="p-4 bg-slate-50 rounded border border-slate-100">
+                            <h4 class="font-bold text-xs uppercase text-slate-400 mb-2">Sumber Insight</h4>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Chat (Insider Info)</li>
+                                <li>Podcast RK (Investasi)</li>
+                                <li>Podcast JT</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <h4 class="text-sm font-bold text-slate-500 mb-4 text-center uppercase tracking-wide">Perbandingan Atribut Kunci (Illustrasi)</h4>
+                    <div class="chart-container">
+                        <canvas id="stockRadar"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Process Flow -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-xl font-bold text-slate-800 mb-6">Mekanisme Cuan: Dari Galbay ke Laba Lelang</h2>
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 relative">
+                <!-- Step 1 -->
+                <div class="flex-1 text-center z-10">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">📉</div>
+                    <h4 class="font-bold text-slate-700">Debitur Galbay</h4>
+                    <p class="text-xs text-slate-500 px-4">Kredit macet, unit mobil ditarik oleh leasing.</p>
+                </div>
+                
+                <!-- Arrow -->
+                <div class="hidden md:block text-slate-300 text-2xl">➜</div>
+
+                <!-- Step 2 -->
+                <div class="flex-1 text-center z-10">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">🏦</div>
+                    <h4 class="font-bold text-slate-700">Tekanan AYDA</h4>
+                    <p class="text-xs text-slate-500 px-4">Leasing harus jual cepat sebelum Feb 2026 untuk selamatkan NPL.</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden md:block text-slate-300 text-2xl">➜</div>
+
+                <!-- Step 3 -->
+                <div class="flex-1 text-center z-10">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">🔨</div>
+                    <h4 class="font-bold text-slate-700">Rumah Lelang ($ASLC/$ASSA)</h4>
+                    <p class="text-xs text-slate-500 px-4">Volume unit masuk lelang melonjak. Fee transaksi naik.</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden md:block text-slate-300 text-2xl">➜</div>
+
+                <!-- Step 4 -->
+                <div class="flex-1 text-center z-10">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">💰</div>
+                    <h4 class="font-bold text-slate-700">Revenue Naik</h4>
+                    <p class="text-xs text-slate-500 px-4">Kinerja keuangan emiten mobil bekas membaik.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm mb-2">Disclaimer: Aplikasi ini adalah visualisasi informasi dari sumber yang diberikan (Chat, Podcast, Influencer). Bukan saran investasi.</p>
+            <p class="text-xs">Data saham dan angka simulasi hanya untuk tujuan ilustrasi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- State Management ---
+        const appState = {
+            currentStock: 'ASLC',
+            aydaVolume: 500,
+            baseNPL: 2.5 // Base NPL percentage
+        };
+
+        // --- Data Definitions ---
+        const stockData = {
+            'ASLC': {
+                title: '$ASLC (Autopedia Sukses Lestari)',
+                desc: 'ASLC dianggap "masih murah" dibanding peers. Memiliki JBA (rumah lelang terbesar) yang akan menjadi penerima langsung limpahan unit AYDA dari leasing. Fokus utama: Volume Lelang.',
+                stats: [90, 80, 60, 85, 70] // [Exposure to AYDA, Valuation Appeal, Dividend, Market Share, Volatility]
+            },
+            'ASSA': {
+                title: '$ASSA (Adi Sarana Armada)',
+                desc: 'Induk usaha ASLC. Memiliki diversifikasi bisnis yang kuat (Anteraja, Rental). Akuisisi JBA memperkuat posisi di pasar lelang, namun eksposur murni ke tesis AYDA ini sedikit terdelusi oleh bisnis logistiknya.',
+                stats: [70, 60, 50, 95, 60]
+            },
+            'BIRD': {
+                title: '$BIRD (Blue Bird)',
+                desc: 'JV dengan Mitsubishi di Caready. Model bisnis lebih stabil (taksi), namun unit bekas taksi adalah suplai konstan. Tesis AYDA berdampak, tapi mungkin tidak se-eksplosif ASLC.',
+                stats: [50, 70, 85, 80, 40]
+            }
+        };
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initNPLChart();
+            initStockChart();
+            setupEventListeners();
+            updateStockDetail('ASLC'); // Load default
+        });
+
+        // --- Chart Instances ---
+        let nplChartInstance = null;
+        let stockRadarInstance = null;
+
+        // --- NPL Impact Chart (Bar) ---
+        function initNPLChart() {
+            const ctx = document.getElementById('nplChart').getContext('2d');
+            nplChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Aturan Lama (Saat Ini)', 'Aturan Baru (Feb 2026)'],
+                    datasets: [{
+                        label: 'Proyeksi NPL (%)',
+                        data: [calculateNPL(appState.aydaVolume, false), calculateNPL(appState.aydaVolume, true)],
+                        backgroundColor: ['#94A3B8', '#EF4444'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + '% NPL Ratio';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: { display: true, text: 'NPL Ratio (%)' },
+                            grid: { color: '#E2E8F0' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+            updateChartText();
+        }
+
+        // --- Logic: Simulate NPL Calculation ---
+        function calculateNPL(aydaVol, isNewRule) {
+            // Logic: Base NPL is 2.5%. 
+            // Old Rule: AYDA doesn't add to NPL numerator directly (simplified).
+            // New Rule: AYDA adds significantly to NPL numerator.
+            // Let's assume total loan portfolio is 10,000 M.
+            // AYDA impact factor: 0.005 per billion AYDA.
+            
+            let impact = 0;
+            if (isNewRule) {
+                impact = (aydaVol / 1000) * 5; // Significant jump
+            } else {
+                impact = (aydaVol / 1000) * 0.5; // Minimal impact (maintenance cost etc)
+            }
+            return (appState.baseNPL + impact).toFixed(1);
+        }
+
+        // --- Stock Radar Chart ---
+        function initStockChart() {
+            const ctx = document.getElementById('stockRadar').getContext('2d');
+            stockRadarInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Exposure AYDA', 'Valuasi (Murah)', 'Dividen/Safety', 'Market Share', 'Katalis'],
+                    datasets: [
+                        {
+                            label: '$ASLC',
+                            data: stockData['ASLC'].stats,
+                            fill: true,
+                            backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                            borderColor: 'rgb(59, 130, 246)',
+                            pointBackgroundColor: 'rgb(59, 130, 246)',
+                        },
+                        // We will toggle datasets or just show one active comparison. 
+                        // For simplicity in this UI, let's show the selected one vs Average or peers if needed.
+                        // Currently initializing with just ASLC visible logic managed in update function.
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#E2E8F0' },
+                            grid: { color: '#E2E8F0' },
+                            pointLabels: { font: { size: 11, family: 'Inter' }, color: '#64748B' },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false } // Hide numbers on radar lines for cleaner look
+                        }
+                    },
+                    plugins: {
+                        legend: { display: true, position: 'top' }
+                    }
+                }
+            });
+        }
+
+        // --- Event Listeners & Updates ---
+        function setupEventListeners() {
+            const slider = document.getElementById('aydaSlider');
+            slider.addEventListener('input', (e) => {
+                appState.aydaVolume = parseInt(e.target.value);
+                document.getElementById('aydaValue').textContent = appState.aydaVolume + ' M';
+                
+                // Update NPL Chart
+                nplChartInstance.data.datasets[0].data = [
+                    calculateNPL(appState.aydaVolume, false),
+                    calculateNPL(appState.aydaVolume, true)
+                ];
+                nplChartInstance.update();
+                updateChartText();
+            });
+        }
+
+        function updateChartText() {
+            const nplOld = calculateNPL(appState.aydaVolume, false);
+            const nplNew = calculateNPL(appState.aydaVolume, true);
+            const diff = (nplNew - nplOld).toFixed(1);
+            
+            const el = document.getElementById('chartExplanation');
+            if(diff > 1.0) {
+                el.innerHTML = `<span class="text-red-500">Bahaya!</span> Regulasi baru bisa menaikkan NPL sebesar <strong>${diff}%</strong> jika AYDA senilai ${appState.aydaVolume}M tidak segera dijual.`;
+            } else {
+                el.innerHTML = `Dampak masih terkendali pada volume AYDA rendah.`;
+            }
+        }
+
+        function updateStockDetail(ticker) {
+            appState.currentStock = ticker;
+            const data = stockData[ticker];
+
+            // Update Text Content
+            document.getElementById('detailTitle').innerHTML = `Analisis <span class="text-blue-600">${ticker}</span>`;
+            document.getElementById('detailContent').innerHTML = `
+                <p class="mb-4 font-medium">${data.desc}</p>
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                    <h5 class="text-blue-800 font-bold text-xs uppercase mb-2">Kenapa ${ticker}?</h5>
+                    <p class="text-sm text-slate-600">
+                        ${ticker === 'ASLC' ? 'Paling sensitif terhadap kenaikan volume lelang. Valuasi atraktif.' : 
+                          ticker === 'ASSA' ? 'Pemain besar dengan infrastruktur lengkap. Aman tapi upside mungkin lebih moderat.' :
+                          'Didukung nama besar (Bluebird) & Mitsubishi. Play yang lebih defensif.'}
+                    </p>
+                </div>
+            `;
+
+            // Update Radar Chart Dataset
+            // We want to keep previous comparisons or clear them? Let's just swap for clarity focused on single stock deep dive.
+            stockRadarInstance.data.datasets = [{
+                label: ticker,
+                data: data.stats,
+                fill: true,
+                backgroundColor: ticker === 'ASLC' ? 'rgba(59, 130, 246, 0.2)' : ticker === 'ASSA' ? 'rgba(99, 102, 241, 0.2)' : 'rgba(234, 179, 8, 0.2)',
+                borderColor: ticker === 'ASLC' ? 'rgb(59, 130, 246)' : ticker === 'ASSA' ? 'rgb(99, 102, 241)' : 'rgb(234, 179, 8)',
+                pointBackgroundColor: '#fff',
+                pointBorderColor: '#fff',
+            }];
+            stockRadarInstance.update();
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
